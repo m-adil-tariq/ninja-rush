@@ -31,7 +31,7 @@ export default function Navbar({ user = null }) {
   }
 
   const linkClass = (href) =>
-    `rounded-full px-4 py-2 font-bold transition hover:bg-white/50 dark:hover:bg-white/10 ${
+    `rounded-full px-3 py-2 font-bold transition hover:bg-white/50 dark:hover:bg-white/10 ${
       pathname === href ? "bg-white/70 dark:bg-white/20" : ""
     }`;
 
@@ -39,7 +39,7 @@ export default function Navbar({ user = null }) {
     <header className="sticky top-3 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-6xl">
       <nav aria-label="Main" className={`glass nav-glass px-4 py-2 ${open ? "" : "!rounded-full"}`}>
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="relative flex items-center gap-2 overflow-hidden rounded-full font-display text-xl shine" onClick={() => setOpen(false)}>
+          <Link href="/" className="relative flex items-center gap-2 overflow-hidden rounded-full font-display text-xl whitespace-nowrap shine" onClick={() => setOpen(false)}>
             <Ninja className="h-8 w-8" /> Ninja Rush
           </Link>
 
@@ -60,9 +60,9 @@ export default function Navbar({ user = null }) {
               <div className="hidden items-center gap-2 lg:flex">
                 <Link href="/profile" className="flex items-center gap-2 rounded-full pr-2 font-bold hover:bg-white/50 dark:hover:bg-white/10">
                   <Avatar src={user.avatarUrl} name={user.username} size={40} />
-                  <span className="max-w-28 truncate">{user.username}</span>
+                  <span className="sr-only xl:not-sr-only xl:max-w-28 xl:truncate">{user.username}</span>
                 </Link>
-                <Button variant="purple" onClick={handleLogout}>Log out</Button>
+                <Button variant="purple" className="whitespace-nowrap" onClick={handleLogout}>Log out</Button>
               </div>
             ) : (
               <div className="hidden items-center gap-2 lg:flex">
