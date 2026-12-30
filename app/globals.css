@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* Tailwind v4: "dark:" classes follow our data-theme attribute instead of the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- Colour tokens (light theme) ---------- */
+:root {
+  --pink: #ff2e93;
+  --purple: #7b2fff;
+  --yellow: #ffd500;
+  --aqua: #00e5ff;
+  --lime: #7cff3a;
+  --tangerine: #ff8a00;
+  --ink: #1b1040; /* deep indigo text, never pure black */
+  --page-from: #e9defd;
+  --page-via: #ffd6ec;
+  --page-to: #ffe5cc;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --blob-opacity: 0.45;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --panel: #ffffff;
+  color-scheme: light;
+}
+
+/* ---------- Night mode tokens ---------- */
+[data-theme="dark"] {
+  --ink: #f2ecff;
+  --page-from: #0e0a2a;
+  --page-via: #1a1050;
+  --page-to: #2a0f4a;
+  --glass-bg: rgba(40, 28, 100, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --blob-opacity: 0.3;
+  --nav-bg: rgba(30, 20, 80, 0.92);
+  --panel: #241a5c;
+  color-scheme: dark;
+}
+
+/* Expose tokens to Tailwind so we can write bg-pink, text-ink, font-display ... */
+@theme inline {
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-yellow: var(--yellow);
+  --color-aqua: var(--aqua);
+  --color-lime: var(--lime);
+  --color-tangerine: var(--tangerine);
+  --color-ink: var(--ink);
+  --font-display: var(--font-bungee), system-ui, sans-serif;
+  --font-body: var(--font-fredoka), system-ui, sans-serif;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-bounce-soft: bounce-soft 1.6s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-slide-in: slide-in 0.4s ease-out backwards;
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1.0625rem; /* 17px, comfortably over the 16px minimum */
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--page-from), var(--page-via), var(--page-to));
+  background-attachment: fixed;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--aqua);
+}
+
+/* ---------- Floating blurred colour blobs (decor behind everything) ---------- */
+.blob {
+  position: fixed;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: var(--blob-opacity);
+  pointer-events: none;
+  animation: float 9s ease-in-out infinite;
+}
+
+/* ---------- Glossy pill button ---------- */
+.btn {
+  --top: #ff6fb5;
+  --bottom: var(--pink);
+  --edge: #b8135f;
+  --glow: rgba(255, 46, 147, 0.45);
+  position: relative;
+  isolation: isolate; /* keeps the sheen layer inside the button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px; /* touch target */
+  padding: 0.6rem 1.6rem;
+  border: 0;
+  border-radius: 9999px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--top), var(--bottom));
+  box-shadow: 0 5px 0 var(--edge), 0 10px 22px var(--glow); /* thick bottom edge + glow */
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+/* white sheen on the top half */
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 8%;
+  right: 8%;
+  height: 46%;
+  z-index: -1; /* behind the label, so the text stays readable */
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-3px);
+  animation: wiggle 0.5s ease-in-out;
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--edge), 0 4px 10px var(--glow);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.btn-purple { --top: #a874ff; --bottom: var(--purple); --edge: #4a14b8; --glow: rgba(123, 47, 255, 0.45); }
+.btn-aqua   { --top: #8af4ff; --bottom: var(--aqua); --edge: #0094a6; --glow: rgba(0, 229, 255, 0.45); color: #1b1040; }
+.btn-yellow { --top: #ffec6b; --bottom: var(--yellow); --edge: #b89500; --glow: rgba(255, 213, 0, 0.5); color: #1b1040; }
+.btn-lime   { --top: #b6ff8a; --bottom: var(--lime); --edge: #3fa80f; --glow: rgba(124, 255, 58, 0.45); color: #1b1040; }
+
+/* Moving shine sweep, add class "shine" to key buttons or the logo */
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---------- Glass card with a diagonal shine strip ---------- */
+.glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 2px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(123, 47, 255, 0.15);
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 90px;
+  height: 200%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+  transform: rotate(35deg);
+  pointer-events: none;
+}
+
+/* The navbar is nearly solid so page text never shows through it. */
+.glass.nav-glass {
+  background: var(--nav-bg);
+}
+
+/* Keyboard users can jump past the navbar. Hidden until focused. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 9999px;
+  background: var(--panel);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Sticker-style heading ---------- */
+.sticker {
+  font-family: var(--font-display);
+  color: var(--yellow);
+  -webkit-text-stroke: 3px #1b1040;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--purple);
+  transform: rotate(-2deg);
+  line-height: 1.05;
+}
+.sticker-tilt-right { transform: rotate(2deg); }
+
+/* ---------- Keyframes ---------- */
+@keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 75% { rotate: 4deg; } }
+@keyframes bounce-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes shine { 0% { left: -60%; } 40%, 100% { left: 130%; } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes scarf { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+
+/* Respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
